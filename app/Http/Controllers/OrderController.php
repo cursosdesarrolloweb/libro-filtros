@@ -2,17 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IndexOrderRequest;
 use App\ViewModels\Orders\IndexOrderViewModel;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class OrderController extends Controller
 {
-    public function index(Request $request): View
+    public function index(IndexOrderRequest $request): View
     {
         return view(
             'orders.index',
-            new IndexOrderViewModel($request->query()),
+            new IndexOrderViewModel(
+                $request->user()->id, $request->validated(),
+            ),
         );
     }
 }

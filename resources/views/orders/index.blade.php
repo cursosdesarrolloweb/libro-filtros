@@ -1,7 +1,6 @@
 @extends('layout')
 @section('content')
     <form class="filter" action="{{ route('orders.index') }}">
-        <input type="hidden" name="user_id" value="{{ auth()->id() }}">
         <select name="status" aria-label="Estado">
             <option value="">Todos los estados</option>
             @foreach ($statuses as $value => $label)

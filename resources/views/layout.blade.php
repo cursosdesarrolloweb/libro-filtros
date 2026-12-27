@@ -22,7 +22,7 @@
 <body>
     <nav>
         <a href="{{ route('products.index') }}">Catálogo</a>
-        <a href="{{ route('orders.index', ['user_id' => auth()->id()]) }}">Mis pedidos</a>
+        <a href="{{ route('orders.index') }}">Mis pedidos</a>
         <a href="{{ route('panel.products.index') }}">Panel</a>
     </nav>
     <h1>{{ $title }}</h1>

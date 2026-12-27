@@ -11,6 +11,7 @@ class IndexOrderViewModel extends ViewModel
 {
     /** @param  array<string, mixed>  $filters */
     public function __construct(
+        private readonly int $userId,
         private readonly array $filters,
     ) {}
 
@@ -24,22 +25,10 @@ class IndexOrderViewModel extends ViewModel
     {
         $filters = $this->filters;
 
-        return Order::where('user_id', $filters['user_id'] ?? null)
-            ->when(
-                $filters['status'] ?? null,
-                fn ($query, $status) => $query
-                    ->where('status', $status),
-            )
-            ->when(
-                $filters['from'] ?? null,
-                fn ($query, $from) => $query
-                    ->where('created_at', '>=', $from),
-            )
-            ->when(
-                $filters['to'] ?? null,
-                fn ($query, $to) => $query
-                    ->where('created_at', '<=', $to),
-            )
+        return Order::where('user_id', $this->userId)
+            ->withStatus($filters['status'] ?? null)
+            ->createdFrom($filters['from'] ?? null)
+            ->createdUntil($filters['to'] ?? null)
             ->latest()
             ->paginate(10);
     }
