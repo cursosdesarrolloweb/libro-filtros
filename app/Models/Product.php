@@ -75,13 +75,13 @@ class Product extends Model
         Builder $query, ?string $price,
     ): void {
         $query->when($price !== null, fn (Builder $query) => $query
-            ->where('price', '>=', (int) ($price * 100)));
+            ->where('price', '>=', (int) round($price * 100)));
     }
 
     public function scopeMaxPrice(
         Builder $query, ?string $price,
     ): void {
         $query->when($price !== null, fn (Builder $query) => $query
-            ->where('price', '<=', (int) ($price * 100)));
+            ->where('price', '<=', (int) round($price * 100)));
     }
 }

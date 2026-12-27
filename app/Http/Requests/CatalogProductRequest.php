@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class CatalogProductRequest extends FormRequest
 {
@@ -15,14 +16,32 @@ class CatalogProductRequest extends FormRequest
             'q' => ['nullable', 'string', 'max:100'],
             'category' => ['nullable', 'string', 'max:255'],
             'min_price' => [
-                'nullable', 'numeric', 'between:0,100000',
+                'nullable', 'numeric', 'decimal:0,2',
+                'between:0,100000',
             ],
             'max_price' => [
-                'nullable', 'numeric', 'between:0,100000',
+                'nullable', 'numeric', 'decimal:0,2',
+                'between:0,100000',
+                Rule::when(
+                    $this->filled('min_price'), 'gte:min_price',
+                ),
             ],
             'available' => ['nullable', 'boolean'],
             'sort' => ['nullable', 'in:name,price'],
             'per_page' => ['nullable', 'integer', 'between:1,100'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        foreach (['min_price', 'max_price'] as $field) {
+            $price = $this->input($field);
+
+            if (is_string($price)) {
+                $this->merge([
+                    $field => str_replace(',', '.', $price),
+                ]);
+            }
+        }
     }
 }
