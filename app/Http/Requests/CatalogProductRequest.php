@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ProductSort;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -28,7 +29,7 @@ class CatalogProductRequest extends FormRequest
                 ),
             ],
             'available' => ['nullable', 'boolean'],
-            'sort' => ['nullable', 'in:name,price'],
+            'sort' => ['nullable', Rule::enum(ProductSort::class)],
             'per_page' => ['nullable', 'integer', 'between:1,100'],
         ];
     }

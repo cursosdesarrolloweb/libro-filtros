@@ -2,6 +2,7 @@
 
 namespace App\ViewModels\Products;
 
+use App\Enums\ProductSort;
 use App\Models\Category;
 use App\Models\Product;
 use App\ViewModels\ViewModel;
@@ -30,8 +31,14 @@ class CatalogProductViewModel extends ViewModel
             ->minPrice($filters['min_price'] ?? null)
             ->maxPrice($filters['max_price'] ?? null)
             ->available($filters['available'] ?? null)
-            ->orderBy($filters['sort'] ?? 'name')
+            ->sortedBy($filters['sort'] ?? ProductSort::Name->value)
             ->paginate($filters['per_page'] ?? 12);
+    }
+
+    /** @return array<string, string> */
+    public function sorts(): array
+    {
+        return ProductSort::options();
     }
 
     /** @return array<string, string> */

@@ -20,8 +20,9 @@
             <option value="0">No disponibles</option>
         </select>
         <select name="sort" aria-label="Orden">
-            <option value="name">Por nombre</option>
-            <option value="price">Más baratos</option>
+            @foreach ($sorts as $value => $label)
+                <option value="{{ $value }}">{{ $label }}</option>
+            @endforeach
         </select>
         <select name="per_page" aria-label="Productos por página">
             <option value="12">12 por página</option>
