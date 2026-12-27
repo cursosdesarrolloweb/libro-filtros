@@ -32,6 +32,36 @@
         <button>Filtrar</button>
     </form>
 
+    <ul>
+        <x-active-filter name="q">
+            Texto: {{ request('q') }}
+        </x-active-filter>
+        @foreach ((array) request('category') as $slug)
+            <li>
+                {{ $categories[$slug] ?? $slug }}
+                <a href="{{ request()->fullUrlWithQuery([
+                    'category' => array_diff(
+                        (array) request('category'), [$slug],
+                    ),
+                    'page' => null,
+                ]) }}"
+                    aria-label="Quitar {{ $categories[$slug] ?? $slug }}">
+                    Quitar
+                </a>
+            </li>
+        @endforeach
+        <x-active-filter name="min_price">
+            Desde {{ request('min_price') }} €
+        </x-active-filter>
+        <x-active-filter name="max_price">
+            Hasta {{ request('max_price') }} €
+        </x-active-filter>
+        <x-active-filter name="available">
+            {{ request('available')
+                ? 'Disponibles' : 'No disponibles' }}
+        </x-active-filter>
+    </ul>
+
     <p>Productos: {{ $products->total() }}</p>
 
     <table>
