@@ -24,13 +24,10 @@ class CatalogProductViewModel extends ViewModel
     /** @return LengthAwarePaginator<int, Product> */
     public function products(): LengthAwarePaginator
     {
-        $filters = $this->filters;
-
         return CatalogFilters::apply(
-            Product::visible()->with('category'), $filters,
+            Product::visible()->with('category'), $this->filters,
         )
-            ->sortedBy($filters['sort'] ?? ProductSort::Name->value)
-            ->paginate($filters['per_page'] ?? 12)
+            ->paginate($this->filters['per_page'] ?? 12)
             ->withQueryString();
     }
 

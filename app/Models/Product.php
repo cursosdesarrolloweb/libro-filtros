@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\OrderStatus;
 use App\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,10 +12,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Product extends Model
 {
     use HasFactory;
-
-    private const SORTABLE = [
-        'name', 'price', 'created_at', 'units_sold',
-    ];
 
     protected $fillable = [
         'category_id', 'name', 'price', 'description', 'status',
@@ -53,28 +48,5 @@ class Product extends Model
             ->where(fn (Builder $query) => $query
                 ->whereNull('available_from')
                 ->orWhere('available_from', '<=', now()));
-    }
-
-    public function scopeSortedBy(Builder $query, string $sort): void
-    {
-        $column = ltrim($sort, '-');
-        $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
-
-        if ($column === 'units_sold') {
-            $sold = fn (Builder $query) => $query->whereIn('status', [
-                OrderStatus::Paid, OrderStatus::Shipped,
-            ]);
-
-            $query->withSum([
-                'orderItems as units_sold' => fn ($query) => $query
-                    ->whereHas('order', $sold),
-            ], 'quantity');
-        }
-
-        if (in_array($column, self::SORTABLE, true)) {
-            $query->orderBy($column, $direction);
-        }
-
-        $query->orderBy('id');
     }
 }

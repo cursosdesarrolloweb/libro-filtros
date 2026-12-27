@@ -8,6 +8,7 @@ use App\Filters\Products\AvailableFilter;
 use App\Filters\Products\CategoriesFilter;
 use App\Filters\Products\MaxPriceFilter;
 use App\Filters\Products\MinPriceFilter;
+use App\Filters\Products\ProductSorterFilter;
 use App\Filters\Products\SearchFilter;
 
 enum CatalogFilters: string
@@ -19,6 +20,7 @@ enum CatalogFilters: string
     case MinPrice = 'min_price';
     case MaxPrice = 'max_price';
     case Available = 'available';
+    case Sort = 'sort';
 
     /** @return class-string<Filter> */
     public function filter(): string
@@ -29,6 +31,7 @@ enum CatalogFilters: string
             self::MinPrice => MinPriceFilter::class,
             self::MaxPrice => MaxPriceFilter::class,
             self::Available => AvailableFilter::class,
+            self::Sort => ProductSorterFilter::class,
         };
     }
 }
