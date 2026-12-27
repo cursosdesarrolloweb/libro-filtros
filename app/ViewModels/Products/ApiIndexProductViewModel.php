@@ -2,7 +2,7 @@
 
 namespace App\ViewModels\Products;
 
-use App\Enums\Filters\PanelProductFilters;
+use App\Enums\Filters\ApiProductFilters;
 use App\Http\Resources\ProductResource;
 use App\Models\Product;
 use App\ViewModels\ViewModel;
@@ -18,7 +18,7 @@ class ApiIndexProductViewModel extends ViewModel
     /** @return LengthAwarePaginator<int, ProductResource> */
     public function products(): LengthAwarePaginator
     {
-        $products = PanelProductFilters::apply(
+        $products = ApiProductFilters::apply(
             Product::with('category'), $this->filters,
         )
             ->latest()
