@@ -25,26 +25,10 @@ class CatalogProductViewModel extends ViewModel
         $filters = $this->filters;
 
         return Product::visible()->with('category')
-            ->when(
-                $filters['q'] ?? null,
-                fn ($query, $text) => $query
-                    ->where('name', 'like', "%{$text}%"),
-            )
-            ->when(
-                $filters['category'] ?? null,
-                fn ($query, $slug) => $query
-                    ->whereRelation('category', 'slug', '=', $slug),
-            )
-            ->when(
-                $filters['min_price'] ?? null,
-                fn ($query, $price) => $query
-                    ->where('price', '>=', (int) ($price * 100)),
-            )
-            ->when(
-                $filters['max_price'] ?? null,
-                fn ($query, $price) => $query
-                    ->where('price', '<=', (int) ($price * 100)),
-            )
+            ->searchText($filters['q'] ?? null)
+            ->inCategory($filters['category'] ?? null)
+            ->minPrice($filters['min_price'] ?? null)
+            ->maxPrice($filters['max_price'] ?? null)
             ->available($filters['available'] ?? null)
             ->orderBy($filters['sort'] ?? 'name')
             ->paginate($filters['per_page'] ?? 12);

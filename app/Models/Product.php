@@ -53,4 +53,32 @@ class Product extends Model
                 ->where('is_available', $available),
         );
     }
+
+    public function scopeSearchText(
+        Builder $query, ?string $text,
+    ): void {
+        $query->when($text !== null, fn (Builder $query) => $query
+            ->where('name', 'like', "%{$text}%"));
+    }
+
+    public function scopeInCategory(
+        Builder $query, ?string $slug,
+    ): void {
+        $query->when($slug !== null, fn (Builder $query) => $query
+            ->whereRelation('category', 'slug', '=', $slug));
+    }
+
+    public function scopeMinPrice(
+        Builder $query, ?string $price,
+    ): void {
+        $query->when($price !== null, fn (Builder $query) => $query
+            ->where('price', '>=', (int) ($price * 100)));
+    }
+
+    public function scopeMaxPrice(
+        Builder $query, ?string $price,
+    ): void {
+        $query->when($price !== null, fn (Builder $query) => $query
+            ->where('price', '<=', (int) ($price * 100)));
+    }
 }
