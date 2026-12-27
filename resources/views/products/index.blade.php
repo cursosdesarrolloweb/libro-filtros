@@ -1,33 +1,34 @@
 @extends('layout')
 @section('content')
     <form class="filter" action="{{ route('products.index') }}">
-        <input name="q" placeholder="Buscar" aria-label="Buscar">
+        <x-filter-input name="q" placeholder="Buscar"
+            aria-label="Buscar" />
         <fieldset>
             <legend>Categorías</legend>
             @foreach ($categories as $slug => $name)
                 <label>
                     <input type="checkbox" name="category[]"
-                        value="{{ $slug }}">
+                        value="{{ $slug }}"
+                        @checked(in_array($slug, (array) old(
+                            'category', request('category'),
+                        )))>
                     {{ $name }}
                 </label>
             @endforeach
         </fieldset>
-        <input name="min_price" placeholder="Precio mínimo" aria-label="Precio mínimo">
-        <input name="max_price" placeholder="Precio máximo" aria-label="Precio máximo">
-        <select name="available" aria-label="Disponibilidad">
+        <x-filter-input name="min_price"
+            placeholder="Precio mínimo" aria-label="Precio mínimo" />
+        <x-filter-input name="max_price"
+            placeholder="Precio máximo" aria-label="Precio máximo" />
+        <x-filter-select name="available" aria-label="Disponibilidad"
+            :options="['1' => 'Disponibles', '0' => 'No disponibles']">
             <option value="">Todos los productos</option>
-            <option value="1">Disponibles</option>
-            <option value="0">No disponibles</option>
-        </select>
-        <select name="sort" aria-label="Orden">
-            @foreach ($sorts as $value => $label)
-                <option value="{{ $value }}">{{ $label }}</option>
-            @endforeach
-        </select>
-        <select name="per_page" aria-label="Productos por página">
-            <option value="12">12 por página</option>
-            <option value="24">24 por página</option>
-        </select>
+        </x-filter-select>
+        <x-filter-select name="sort" aria-label="Orden"
+            :options="$sorts" />
+        <x-filter-select name="per_page"
+            aria-label="Productos por página"
+            :options="['12' => '12 por página', '24' => '24 por página']" />
         <button>Filtrar</button>
     </form>
 

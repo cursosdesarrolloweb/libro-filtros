@@ -31,7 +31,8 @@ class IndexOrderViewModel extends ViewModel
             ->createdUntil($filters['to'] ?? null)
             ->latest()
             ->latest('id')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
     }
 
     /** @return array<string, string> */

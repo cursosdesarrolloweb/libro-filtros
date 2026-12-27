@@ -32,7 +32,8 @@ class CatalogProductViewModel extends ViewModel
             ->maxPrice($filters['max_price'] ?? null)
             ->available($filters['available'] ?? null)
             ->sortedBy($filters['sort'] ?? ProductSort::Name->value)
-            ->paginate($filters['per_page'] ?? 12);
+            ->paginate($filters['per_page'] ?? 12)
+            ->withQueryString();
     }
 
     /** @return array<string, string> */

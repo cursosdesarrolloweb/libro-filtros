@@ -1,14 +1,12 @@
 @extends('layout')
 @section('content')
     <form class="filter" action="{{ route('orders.index') }}">
-        <select name="status" aria-label="Estado">
+        <x-filter-select name="status" aria-label="Estado"
+            :options="$statuses">
             <option value="">Todos los estados</option>
-            @foreach ($statuses as $value => $label)
-                <option value="{{ $value }}">{{ $label }}</option>
-            @endforeach
-        </select>
-        <input type="date" name="from" aria-label="Desde">
-        <input type="date" name="to" aria-label="Hasta">
+        </x-filter-select>
+        <x-filter-input type="date" name="from" aria-label="Desde" />
+        <x-filter-input type="date" name="to" aria-label="Hasta" />
         <button>Filtrar</button>
     </form>
 
