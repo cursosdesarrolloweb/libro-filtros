@@ -6,6 +6,8 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class CatalogProductRequest extends FormRequest
 {
+    protected $redirectRoute = 'products.index';
+
     /** @return array<string, list<mixed>> */
     public function rules(): array
     {
