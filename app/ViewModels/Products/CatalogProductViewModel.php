@@ -2,6 +2,7 @@
 
 namespace App\ViewModels\Products;
 
+use App\Enums\Filters\CatalogFilters;
 use App\Enums\ProductSort;
 use App\Models\Category;
 use App\Models\Product;
@@ -25,12 +26,9 @@ class CatalogProductViewModel extends ViewModel
     {
         $filters = $this->filters;
 
-        return Product::visible()->with('category')
-            ->searchText($filters['q'] ?? null)
-            ->inCategories($filters['category'] ?? [])
-            ->minPrice($filters['min_price'] ?? null)
-            ->maxPrice($filters['max_price'] ?? null)
-            ->available($filters['available'] ?? null)
+        return CatalogFilters::apply(
+            Product::visible()->with('category'), $filters,
+        )
             ->sortedBy($filters['sort'] ?? ProductSort::Name->value)
             ->paginate($filters['per_page'] ?? 12)
             ->withQueryString();

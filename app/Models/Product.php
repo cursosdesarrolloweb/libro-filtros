@@ -65,39 +65,6 @@ class Product extends Model
         );
     }
 
-    public function scopeSearchText(
-        Builder $query, ?string $text,
-    ): void {
-        $like = '%'.preg_replace('/[!%_]/', '!$0', $text ?? '').'%';
-
-        $query->when($text !== null, fn (Builder $query) => $query
-            ->whereRaw("name like ? escape '!'", [$like])
-            ->orWhereRaw("description like ? escape '!'", [$like]));
-    }
-
-    /** @param  list<string>  $slugs */
-    public function scopeInCategories(
-        Builder $query, array $slugs,
-    ): void {
-        $query->when($slugs !== [], fn (Builder $query) => $query
-            ->whereHas('category', fn (Builder $query) => $query
-                ->whereIn('slug', $slugs)));
-    }
-
-    public function scopeMinPrice(
-        Builder $query, ?string $price,
-    ): void {
-        $query->when($price !== null, fn (Builder $query) => $query
-            ->where('price', '>=', (int) round($price * 100)));
-    }
-
-    public function scopeMaxPrice(
-        Builder $query, ?string $price,
-    ): void {
-        $query->when($price !== null, fn (Builder $query) => $query
-            ->where('price', '<=', (int) round($price * 100)));
-    }
-
     public function scopeSortedBy(Builder $query, string $sort): void
     {
         $column = ltrim($sort, '-');
