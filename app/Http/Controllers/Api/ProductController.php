@@ -12,7 +12,7 @@ class ProductController extends Controller
     public function index(IndexProductRequest $request): JsonResponse
     {
         return response()->json(
-            new ApiIndexProductViewModel($request->toDto()),
+            new ApiIndexProductViewModel($request->validated()),
         );
     }
 }

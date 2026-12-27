@@ -1,35 +1,22 @@
 @extends('layout')
 @section('content')
     <form class="filter" action="{{ route('panel.products.index') }}">
-        <select name="category_id">
+        <x-filter-select name="category_id" aria-label="Categoría"
+            :options="$categories">
             <option value="">Todas las categorías</option>
-            @foreach ($categories as $id => $name)
-                <option value="{{ $id }}"
-                    @selected($filters->categoryId === $id)>
-                    {{ $name }}
-                </option>
-            @endforeach
-        </select>
-        <select name="status">
+        </x-filter-select>
+        <x-filter-select name="status" aria-label="Estado"
+            :options="$statuses">
             <option value="">Todos los estados</option>
-            @foreach ($statuses as $value => $label)
-                <option value="{{ $value }}"
-                    @selected($filters->status?->value === $value)>
-                    {{ $label }}
-                </option>
-            @endforeach
-        </select>
-        <select name="is_available">
+        </x-filter-select>
+        <x-filter-select name="is_available" aria-label="A la venta"
+            :options="['1' => 'A la venta', '0' => 'Retirados']">
             <option value="">A la venta o retirados</option>
-            <option value="1"
-                @selected($filters->isAvailable === true)>
-                A la venta
-            </option>
-            <option value="0"
-                @selected($filters->isAvailable === false)>
-                Retirados
-            </option>
-        </select>
+        </x-filter-select>
+        <x-filter-input type="date" name="from"
+            aria-label="Se publica desde" />
+        <x-filter-input type="date" name="to"
+            aria-label="Se publica hasta" />
         <button>Filtrar</button>
     </form>
 

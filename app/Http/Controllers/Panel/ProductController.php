@@ -13,7 +13,7 @@ class ProductController extends Controller
     {
         return view(
             'panel.products.index',
-            new IndexProductViewModel($request->toDto()),
+            new IndexProductViewModel($request->validated()),
         );
     }
 }

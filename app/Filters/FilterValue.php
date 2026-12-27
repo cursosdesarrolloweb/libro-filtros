@@ -2,6 +2,8 @@
 
 namespace App\Filters;
 
+use Carbon\CarbonImmutable;
+
 final readonly class FilterValue
 {
     public function __construct(private mixed $value) {}
@@ -25,6 +27,11 @@ final readonly class FilterValue
     public function getArrayValue(): array
     {
         return array_values((array) $this->value);
+    }
+
+    public function getDateValue(): CarbonImmutable
+    {
+        return CarbonImmutable::parse($this->value, 'Europe/Madrid');
     }
 
     public function getCentsValue(): int

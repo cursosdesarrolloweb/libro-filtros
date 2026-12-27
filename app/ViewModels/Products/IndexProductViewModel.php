@@ -2,20 +2,18 @@
 
 namespace App\ViewModels\Products;
 
-use App\DataTransferObjects\Products\ProductFiltersData;
+use App\Enums\Filters\PanelProductFilters;
 use App\Enums\ProductStatus;
 use App\Models\Category;
 use App\Models\Product;
-use App\ViewModels\Products\Concerns\FiltersProducts;
 use App\ViewModels\ViewModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class IndexProductViewModel extends ViewModel
 {
-    use FiltersProducts;
-
+    /** @param  array<string, mixed>  $filters */
     public function __construct(
-        private readonly ProductFiltersData $filters,
+        private readonly array $filters,
     ) {}
 
     public function title(): string
@@ -23,16 +21,16 @@ class IndexProductViewModel extends ViewModel
         return 'Productos del panel';
     }
 
-    public function filters(): ProductFiltersData
-    {
-        return $this->filters;
-    }
-
     /** @return LengthAwarePaginator<int, Product> */
     public function products(): LengthAwarePaginator
     {
-        return $this->filteredProducts($this->filters)
-            ->paginate(10)->withQueryString();
+        return PanelProductFilters::apply(
+            Product::with('category'), $this->filters,
+        )
+            ->latest()
+            ->latest('id')
+            ->paginate(10)
+            ->withQueryString();
     }
 
     /** @return array<int, string> */

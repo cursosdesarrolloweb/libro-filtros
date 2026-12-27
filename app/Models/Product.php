@@ -55,16 +55,6 @@ class Product extends Model
                 ->orWhere('available_from', '<=', now()));
     }
 
-    public function scopeAvailable(
-        Builder $query, ?bool $available,
-    ): void {
-        $query->when(
-            $available !== null,
-            fn (Builder $query) => $query
-                ->where('is_available', $available),
-        );
-    }
-
     public function scopeSortedBy(Builder $query, string $sort): void
     {
         $column = ltrim($sort, '-');

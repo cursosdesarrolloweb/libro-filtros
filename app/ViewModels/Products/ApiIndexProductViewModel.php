@@ -2,25 +2,29 @@
 
 namespace App\ViewModels\Products;
 
-use App\DataTransferObjects\Products\ProductFiltersData;
+use App\Enums\Filters\PanelProductFilters;
 use App\Http\Resources\ProductResource;
-use App\ViewModels\Products\Concerns\FiltersProducts;
+use App\Models\Product;
 use App\ViewModels\ViewModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class ApiIndexProductViewModel extends ViewModel
 {
-    use FiltersProducts;
-
+    /** @param  array<string, mixed>  $filters */
     public function __construct(
-        private readonly ProductFiltersData $filters,
+        private readonly array $filters,
     ) {}
 
     /** @return LengthAwarePaginator<int, ProductResource> */
     public function products(): LengthAwarePaginator
     {
-        $products = $this->filteredProducts($this->filters)
-            ->paginate(10)->withQueryString();
+        $products = PanelProductFilters::apply(
+            Product::with('category'), $this->filters,
+        )
+            ->latest()
+            ->latest('id')
+            ->paginate(10)
+            ->withQueryString();
 
         return ProductResource::collection($products)->resource;
     }

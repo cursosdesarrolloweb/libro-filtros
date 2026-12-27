@@ -2,6 +2,7 @@
 
 namespace App\ViewModels\Orders;
 
+use App\Enums\Filters\OrderFilters;
 use App\Enums\OrderStatus;
 use App\Models\Order;
 use App\ViewModels\ViewModel;
@@ -23,12 +24,9 @@ class IndexOrderViewModel extends ViewModel
     /** @return LengthAwarePaginator<int, Order> */
     public function orders(): LengthAwarePaginator
     {
-        $filters = $this->filters;
-
-        return Order::where('user_id', $this->userId)
-            ->withStatus($filters['status'] ?? null)
-            ->createdFrom($filters['from'] ?? null)
-            ->createdUntil($filters['to'] ?? null)
+        return OrderFilters::apply(
+            Order::where('user_id', $this->userId), $this->filters,
+        )
             ->latest()
             ->latest('id')
             ->paginate(10)
