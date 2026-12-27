@@ -2,15 +2,17 @@
 
 namespace App\ViewModels\Products;
 
-use App\Enums\Filters\CatalogFilters;
 use App\Enums\ProductSort;
 use App\Models\Category;
 use App\Models\Product;
+use App\ViewModels\Products\Concerns\QueriesCatalog;
 use App\ViewModels\ViewModel;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class CatalogProductViewModel extends ViewModel
 {
+    use QueriesCatalog;
+
     /** @param  array<string, mixed>  $filters */
     public function __construct(
         private readonly array $filters,
@@ -24,9 +26,7 @@ class CatalogProductViewModel extends ViewModel
     /** @return LengthAwarePaginator<int, Product> */
     public function products(): LengthAwarePaginator
     {
-        return CatalogFilters::apply(
-            Product::visible()->with('category'), $this->filters,
-        )
+        return $this->catalog($this->filters)
             ->paginate($this->filters['per_page'] ?? 12)
             ->withQueryString();
     }

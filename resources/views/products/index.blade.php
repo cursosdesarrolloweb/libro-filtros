@@ -64,6 +64,12 @@
 
     <p>Productos: {{ $products->total() }}</p>
 
+    <p>
+        <a href="{{ route(
+            'products.export', request()->except('page', 'per_page'),
+        ) }}">Descargar en CSV</a>
+    </p>
+
     <table>
         <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Disponible</th></tr>
         @forelse ($products as $product)
