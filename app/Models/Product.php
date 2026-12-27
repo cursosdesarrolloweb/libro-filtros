@@ -57,8 +57,11 @@ class Product extends Model
     public function scopeSearchText(
         Builder $query, ?string $text,
     ): void {
+        $like = '%'.preg_replace('/[!%_]/', '!$0', $text ?? '').'%';
+
         $query->when($text !== null, fn (Builder $query) => $query
-            ->where('name', 'like', "%{$text}%"));
+            ->whereRaw("name like ? escape '!'", [$like])
+            ->orWhereRaw("description like ? escape '!'", [$like]));
     }
 
     public function scopeInCategory(
