@@ -14,7 +14,8 @@ class CatalogProductRequest extends FormRequest
     {
         return [
             'q' => ['nullable', 'string', 'max:100'],
-            'category' => ['nullable', 'string', 'max:255'],
+            'category' => ['nullable', 'array', 'max:10'],
+            'category.*' => ['string', 'max:255'],
             'min_price' => [
                 'nullable', 'numeric', 'decimal:0,2',
                 'between:0,100000',
@@ -42,6 +43,12 @@ class CatalogProductRequest extends FormRequest
                     $field => str_replace(',', '.', $price),
                 ]);
             }
+        }
+
+        $category = $this->input('category');
+
+        if (is_string($category)) {
+            $this->merge(['category' => [$category]]);
         }
     }
 }

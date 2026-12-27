@@ -2,12 +2,16 @@
 @section('content')
     <form class="filter" action="{{ route('products.index') }}">
         <input name="q" placeholder="Buscar" aria-label="Buscar">
-        <select name="category" aria-label="Categoría">
-            <option value="">Todas las categorías</option>
+        <fieldset>
+            <legend>Categorías</legend>
             @foreach ($categories as $slug => $name)
-                <option value="{{ $slug }}">{{ $name }}</option>
+                <label>
+                    <input type="checkbox" name="category[]"
+                        value="{{ $slug }}">
+                    {{ $name }}
+                </label>
             @endforeach
-        </select>
+        </fieldset>
         <input name="min_price" placeholder="Precio mínimo" aria-label="Precio mínimo">
         <input name="max_price" placeholder="Precio máximo" aria-label="Precio máximo">
         <select name="available" aria-label="Disponibilidad">

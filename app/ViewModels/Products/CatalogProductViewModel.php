@@ -26,7 +26,7 @@ class CatalogProductViewModel extends ViewModel
 
         return Product::visible()->with('category')
             ->searchText($filters['q'] ?? null)
-            ->inCategory($filters['category'] ?? null)
+            ->inCategories($filters['category'] ?? [])
             ->minPrice($filters['min_price'] ?? null)
             ->maxPrice($filters['max_price'] ?? null)
             ->available($filters['available'] ?? null)

@@ -64,11 +64,13 @@ class Product extends Model
             ->orWhereRaw("description like ? escape '!'", [$like]));
     }
 
-    public function scopeInCategory(
-        Builder $query, ?string $slug,
+    /** @param  list<string>  $slugs */
+    public function scopeInCategories(
+        Builder $query, array $slugs,
     ): void {
-        $query->when($slug !== null, fn (Builder $query) => $query
-            ->whereRelation('category', 'slug', '=', $slug));
+        $query->when($slugs !== [], fn (Builder $query) => $query
+            ->whereHas('category', fn (Builder $query) => $query
+                ->whereIn('slug', $slugs)));
     }
 
     public function scopeMinPrice(
