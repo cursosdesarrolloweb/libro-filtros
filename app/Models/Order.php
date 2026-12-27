@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -41,13 +42,17 @@ class Order extends Model
         Builder $query, ?string $date,
     ): void {
         $query->when($date !== null, fn (Builder $query) => $query
-            ->where('created_at', '>=', $date));
+            ->where('created_at', '>=', CarbonImmutable::parse(
+                $date, 'Europe/Madrid',
+            )->startOfDay()->setTimezone(config('app.timezone'))));
     }
 
     public function scopeCreatedUntil(
         Builder $query, ?string $date,
     ): void {
         $query->when($date !== null, fn (Builder $query) => $query
-            ->where('created_at', '<=', $date));
+            ->where('created_at', '<=', CarbonImmutable::parse(
+                $date, 'Europe/Madrid',
+            )->endOfDay()->setTimezone(config('app.timezone'))));
     }
 }
