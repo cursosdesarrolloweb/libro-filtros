@@ -45,11 +45,7 @@ class CatalogProductViewModel extends ViewModel
                 fn ($query, $price) => $query
                     ->where('price', '<=', (int) ($price * 100)),
             )
-            ->when(
-                $filters['available'] ?? null,
-                fn ($query, $available) => $query
-                    ->where('is_available', $available),
-            )
+            ->available($filters['available'] ?? null)
             ->orderBy($filters['sort'] ?? 'name')
             ->paginate($filters['per_page'] ?? 12);
     }

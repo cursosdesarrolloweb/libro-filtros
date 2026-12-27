@@ -43,4 +43,14 @@ class Product extends Model
                 ->whereNull('available_from')
                 ->orWhere('available_from', '<=', now()));
     }
+
+    public function scopeAvailable(
+        Builder $query, ?bool $available,
+    ): void {
+        $query->when(
+            $available !== null,
+            fn (Builder $query) => $query
+                ->where('is_available', $available),
+        );
+    }
 }

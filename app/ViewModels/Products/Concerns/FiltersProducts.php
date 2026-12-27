@@ -17,11 +17,7 @@ trait FiltersProducts
                 ->where('category_id', $filters->categoryId))
             ->when($filters->status, fn ($query) => $query
                 ->where('status', $filters->status))
-            ->when(
-                $filters->isAvailable !== null,
-                fn ($query) => $query
-                    ->where('is_available', $filters->isAvailable),
-            )
+            ->available($filters->isAvailable)
             ->latest();
     }
 }
