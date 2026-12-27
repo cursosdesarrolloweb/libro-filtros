@@ -117,5 +117,7 @@ class Product extends Model
         if (in_array($column, self::SORTABLE, true)) {
             $query->orderBy($column, $direction);
         }
+
+        $query->orderBy('id');
     }
 }
